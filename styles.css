@@ -374,3 +374,21 @@ a {
 .platforms-list span:hover {
   color: #111;
 }
+@media (max-width: 780px) {
+  .navbar { padding: 0 1.5rem; }
+  .navbar-links { display: none; }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.5rem 1.5rem 5rem;
+    min-height: unset;
+    gap: 4rem;
+  }
+
+  .hero-right {
+    width: 100%;
+    max-width: 22rem;
+    align-self: center;
+  }
+}
