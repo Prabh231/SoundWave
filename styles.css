@@ -120,3 +120,23 @@ a {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.3; }
 }
+.hero-heading {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.hero-heading-grey {
+  color: #555;
+}
+.hero-subtext {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: #555;
+  line-height: 1.7;
+}
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
