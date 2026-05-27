@@ -223,3 +223,34 @@ a {
   height: 100%;
   object-fit: cover;
 }
+.listening-badge {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  z-index: 3;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.now-playing {
+  position: absolute;
+  bottom: -1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: calc(100% - 2rem);
+  padding: 0.65rem 0.9rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
