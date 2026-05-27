@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoundWave</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR — sticky nav (UI pattern) -->
+  <header class="navbar">
+    <div class="navbar-brand">🎧 SoundWave</div>
+    <nav class="navbar-links">
+      <a href="#" class="active">Home</a>
+      <a href="#">Discover</a>
+      <a href="#">Charts</a>
+      <a href="#">Artists</a>
+      <a href="#">Podcasts</a>
+    </nav>
+    <div class="navbar-buttons">
+      <a href="#" class="btn-login">Log In</a>
+      <a href="#" class="btn-signup">Sign Up Free</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+
+      <div class="hero-pill">
+        <span class="pill-dot"></span>
+        Now streaming 80M+ songs worldwide
+      </div>
+
+      <h1 class="hero-heading">
+        Your Music,<br>
+        <span class="hero-heading-grey">Your World.</span>
+      </h1>
+
+      <p class="hero-subtext">
+        Discover millions of songs, create playlists, and enjoy
+        high-quality audio streaming — all in one place.
+        No ads. No limits. Just music.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">🎧 Start Listening Free</a>
+        <a href="#" class="btn-secondary">▶ Watch Demo</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">80M+</span>
+          <span class="stat-label">Songs</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">5M+</span>
+          <span class="stat-label">Artists</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">Free</span>
+          <span class="stat-label">To Start</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT — position: relative anchors the absolute children -->
+    <div class="hero-right">
+
+      <!-- position: absolute — badge floats top-right -->
+      <div class="listening-badge">🎧 2.4M Listening Now</div>
+
+      <!-- Album art card -->
+      <div class="hero-card">
+        <img src="krnAujla.jpg" alt="Karan Aujla – Boyfriend" class="album-art" />
+
+        <!-- Vinyl overlay shown when playing -->
+        <div class="vinyl-overlay" id="vinyl-overlay">
+          <div class="vinyl" id="vinyl">
+            <div class="vinyl-ring r1"></div>
+            <div class="vinyl-ring r2"></div>
+            <div class="vinyl-center">B</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- position: absolute — now-playing bar sits below the card -->
+      <div class="now-playing">
+        <div class="np-thumb">
+          <img src="krnAujla.jpg" alt="thumb" />
+        </div>
+        <div class="np-info">
+          <span class="np-title">Boyfriend</span>
+          <span class="np-artist">Karan Aujla</span>
+        </div>
+
+        <!-- Toggle play/pause -->
+        <div class="toggle-wrap">
+          <input type="checkbox" id="toggle" class="toggle-input" />
+          <label for="toggle" class="toggle-label">
+            <span class="toggle-thumb">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="5" y="4" width="4" height="16" rx="1"/>
+                <rect x="15" y="4" width="4" height="16" rx="1"/>
+              </svg>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <audio id="audio" src="boyfriend.mp3"></audio>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="platforms">
+    <p class="platforms-label">AVAILABLE ON ALL PLATFORMS</p>
+    <div class="platforms-list">
+      <span>🍎 Apple</span>
+      <span>🤖 Android</span>
+      <span>🪟 Windows</span>
+      <span>🌐 Chrome</span>
+      <span>🎵 Web Player</span>
+    </div>
+  </footer>
+
+  <script>
+    const audio  = document.getElementById('audio');
+    const toggle = document.getElementById('toggle');
+    const vinyl  = document.getElementById('vinyl');
+    const overlay = document.getElementById('vinyl-overlay');
+
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+        audio.play();
+        
+      } else {
+        audio.pause();
+       
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      toggle.checked = false;
+      
+    });
+  </script>
+
+</body>
+</html>
